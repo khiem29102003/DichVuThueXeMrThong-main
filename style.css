@@ -1,0 +1,419 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+}
+
+body {
+    background: linear-gradient(to right, #1A2B4F, #2E4372);
+    color: #00ff2a;
+    line-height: 1.6;
+    overflow-x: hidden;
+    padding: 10px;
+}
+
+/* Header */
+header {
+    background: linear-gradient(135deg, #1A2B4F, #2E4372);
+    color: #FFD700;
+    padding: 15px;
+    text-align: center;
+    border-radius: 0 0 20px 20px;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+    animation: fadeInHeader 0.8s ease-out forwards;
+}
+
+@keyframes fadeInHeader {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hero img {
+    max-width: 300px;
+    width: 100%;
+    height: auto;
+    border: 2px solid #FFD700;
+    border-radius: 10px;
+}
+
+.hero h1 {
+    font-size: 2.2em;
+    margin-top: 10px;
+    font-weight: bold;
+    color: #FFD700;
+    text-shadow: 0 0 8px rgba(255, 215, 0, 0.8);
+}
+
+.hero p {
+    font-size: 1.2em;
+    color: #fff;
+    margin-top: 5px;
+}
+
+/* Slider */
+.slider {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    margin: 15px auto;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    border: 1px solid #FFD700;
+}
+
+.slides {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.slide {
+    flex: 0 0 100%;
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.slide img {
+    width: 100%;
+    height: 200%; /* Sửa từ 300% thành 100% */
+    object-fit: contain; /* Đảm bảo ảnh hiển thị đầy đủ, không bị cắt */
+}
+
+/* Dots */
+.dots {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    background: #ccc;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.dot.active {
+    background: #FFD700;
+}
+
+/* Description */
+.description {
+    background: #fff;
+    border-radius: 15px;
+    padding: 20px;
+    margin: 20px 0;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    color: #1A2B4F;
+}
+
+.description h2 {
+    font-size: 2em;
+    color: #1A2B4F;
+    margin-bottom: 15px;
+}
+
+.description p, .description ul li {
+    font-size: 1.1em;
+    color: #333;
+}
+
+/* Business Card */
+.business-card {
+    background: #F5F6F5;
+    border: 1px solid #FFD700;
+    border-radius: 10px;
+    padding: 20px;
+    max-width: 400px;
+    margin: 20px auto;
+    text-align: center;
+    transition: transform 0.2s ease-out;
+}
+
+.business-card:hover {
+    transform: scale(1.05);
+}
+
+.business-card img {
+    max-width: 250px;
+    width: 100%;
+    border: 2px solid #FFD700;
+    border-radius: 8px;
+}
+
+.business-card h3 {
+    font-size: 1.5em;
+    color: #1A2B4F;
+}
+
+.business-card p {
+    font-size: 1.2em;
+    color: #333;
+}
+
+.business-card a {
+    color: #1A2B4F;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.business-card a:hover {
+    color: #FFD700;
+}
+
+/* Products */
+.products {
+    background: #fff;
+    border-radius: 15px;
+    padding: 15px;
+    margin-top: 15px;
+    text-align: center;
+}
+
+.products h2 {
+    font-size: 2em;
+    color: #1A2B4F;
+}
+
+.product-item {
+    background: #F5F6F5;
+    border-radius: 10px;
+    padding: 15px; /* Tăng padding để có không gian rộng hơn */
+    width: 280px;
+    margin: 10px auto;
+    transition: transform 0.2s ease-out;
+    text-align: center;
+}
+
+.product-item:hover {
+    transform: scale(1.05);
+}
+
+.product-item img {
+    max-width: 100%;
+    border-radius: 8px;
+    border: 1px solid #FFD700;
+    margin-bottom: 15px; /* Khoảng cách dưới ảnh */
+}
+
+.product-item h3 {
+    font-size: 1.5em;
+    color: #1A2B4F;
+    margin-bottom: 15px; /* Tách xa xuống dưới */
+}
+
+.product-item .price {
+    font-size: 2.0em;
+    color: #00d9ff; /* Xanh ngọc bích */
+    margin-bottom: 15px; /* Tách xa xuống dưới */
+}
+
+.product-item p:not(.price) {
+    font-size: 1.1em;
+    color: #333;
+    margin-bottom: 20px; /* Tách xa nút "Đặt Xe Ngay" */
+}
+
+.btn {
+    padding: 12px 18px;
+    background: linear-gradient(135deg, #FFD700, #FFC107);
+    color: #1A2B4F;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* Footer */
+.contact {
+    background: #1A2B4F;
+    color: #FFD700;
+    padding: 20px;
+    text-align: center;
+    border-radius: 15px;
+    margin-top: 20px;
+}
+
+.contact-card a {
+    color: #FFD700;
+    text-decoration: none;
+}
+
+.contact-card a:hover {
+    color: #FFC107;
+}
+
+/* Animations */
+.fade-down { animation: fade-down 0.8s ease-out; }
+.slide-in-left { animation: slide-in-left 0.8s ease-out; }
+.fade-in { animation: fade-up 0.8s ease-out; }
+.fade-up { animation: fade-up 0.8s ease-out; }
+.zoom-in { animation: zoom-in 0.8s ease-out; }
+
+@keyframes fade-down { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slide-in-left { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes zoom-in { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+
+/* Phone with Arrow */
+.phone-with-arrow {
+    position: relative;
+    padding-left: 25px;
+}
+
+.phone-with-arrow::before {
+    content: "➜";
+    position: absolute;
+    left: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #FFD700;
+    font-size: 1.5em;
+    animation: arrowPulse 0.5s infinite; /* Hiệu ứng rung nhanh, chu kỳ 0.5s */
+}
+
+/* Keyframes cho hiệu ứng mũi tên */
+@keyframes arrowPulse {
+    0% {
+        transform: translateY(-50%) translateX(0); /* Vị trí ban đầu */
+    }
+    50% {
+        transform: translateY(-50%) translateX(5px); /* Di chuyển sang phải 5px */
+    }
+    100% {
+        transform: translateY(-50%) translateX(0); /* Quay lại vị trí ban đầu */
+    }
+}
+
+/* Car Gallery Slider */
+.car-gallery {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    margin: 30px auto;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    border: 1px solid #FFD700;
+}
+
+.gallery-slides {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.gallery-slide {
+    flex: 0 0 100%;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.gallery-slide img {
+    width: 100%;
+    height: 400%; /* Sửa từ 400% thành 100% */
+    object-fit: contain;
+}
+
+/* Nút mũi tên */
+.gallery-prev, .gallery-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    color: #FFD700;
+    border: none;
+    padding: 10px;
+    font-size: 1.5em;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: background 0.3s ease;
+}
+
+.gallery-prev {
+    left: 10px;
+}
+
+.gallery-next {
+    right: 10px;
+}
+
+.gallery-prev:hover, .gallery-next:hover {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero img { max-width: 200px; }
+    .hero h1 { font-size: 1.8em; }
+    .hero p { font-size: 1em; }
+    .slider { max-width: 100%; }
+    .slide { height: 250px; }
+    .description, .products { padding: 15px; }
+    .business-card { max-width: 100%; }
+    .product-item { width: 100%; }
+    .car-gallery { max-width: 100%; }
+    .gallery-slide { height: 200px; }
+    .gallery-prev, .gallery-next { padding: 8px; font-size: 1.2em; }
+}
+/* Hiệu ứng nhịp tim cho nút "Đặt Xe Ngay" */
+.book-btn {
+    animation: heartbeat 1.5s infinite; /* Hiệu ứng nhịp tim lặp vô hạn, mỗi chu kỳ 1.5 giây */
+}
+/* Keyframes cho hiệu ứng nhịp tim */
+@keyframes heartbeat {
+    0% {
+        transform: scale(1); /* Kích thước ban đầu */
+    }
+    14% {
+        transform: scale(1.2); /* Phóng to lên 120% */
+    }
+    28% {
+        transform: scale(1); /* Thu về kích thước ban đầu */
+    }
+    42% {
+        transform: scale(1.2); /* Phóng to lần nữa */
+    }
+    70% {
+        transform: scale(1); /* Trở về kích thước ban đầu */
+    }
+}
+/* Hiệu ứng nhịp tim cho số điện thoại */
+.heartbeat {
+    display: inline-block; /* Đảm bảo transform hoạt động đúng */
+    animation: heartbeat 1.5s infinite; /* Hiệu ứng nhịp tim lặp vô hạn, mỗi chu kỳ 1.5 giây */
+}
+
+/* Keyframes cho hiệu ứng nhịp tim */
+@keyframes heartbeat {
+    0% {
+        transform: scale(1); /* Kích thước ban đầu */
+    }
+    14% {
+        transform: scale(1.2); /* Phóng to lên 120% */
+    }
+    28% {
+        transform: scale(1); /* Thu về kích thước ban đầu */
+    }
+    42% {
+        transform: scale(1.2); /* Phóng to lần nữa */
+    }
+    70% {
+        transform: scale(1); /* Trở về kích thước ban đầu */
+    }
+}
